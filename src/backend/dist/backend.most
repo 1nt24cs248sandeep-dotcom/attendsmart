@@ -1,0 +1,108 @@
+// Version: 1.0.0
+type AttendanceRecordId__98092193 = Nat;
+type AttendanceRecord__699091857 =
+  {
+    classId : ClassId__805055241;
+    date : DateInt__751525486;
+    id : AttendanceRecordId__98092193;
+    markedBy : UserId__158757552;
+    status : AttendanceStatus__1042496195;
+    studentId : UserId__158757552;
+    timestamp : Timestamp__301639476
+  };
+type AttendanceStatus__1042496195 = {#Absent; #Excused; #Late; #Present};
+type ClassId__805055241 = Nat;
+type Class__199118982 =
+  {
+    enrolledStudents : [UserId__158757552];
+    id : ClassId__805055241;
+    name : Text;
+    schedule : [Schedule__657382714];
+    teacherId : UserId__158757552
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DateInt__751525486 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LeaveRequestId__1047857620 = Nat;
+type LeaveRequest__727546895 =
+  {
+    endDate : DateInt__751525486;
+    id : LeaveRequestId__1047857620;
+    reason : Text;
+    reviewedBy : ?UserId__158757552;
+    startDate : DateInt__751525486;
+    status : LeaveStatus__42423039;
+    studentId : UserId__158757552;
+    submittedAt : Timestamp__301639476
+  };
+type LeaveStatus__42423039 = {#Approved; #Pending; #Rejected};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Schedule__657382714 =
+  {dayOfWeek : Text; endTime : Text; startTime : Text};
+type StudentProfile__1036715884 =
+  {
+    department : Text;
+    email : Text;
+    id : UserId__158757552;
+    name : Text;
+    year : Nat
+  };
+type TeacherProfile__78107126 =
+  {
+    department : Text;
+    email : Text;
+    id : UserId__158757552;
+    name : Text;
+    subjects : [Text]
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable attendanceRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AttendanceRecord__699091857]];
+      var elementIndex : Nat__490723111
+    };
+  stable classes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Class__199118982]];
+      var elementIndex : Nat__490723111
+    };
+  stable leaveRequests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LeaveRequest__727546895]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextAttendanceId : [var Nat];
+  stable nextClassId : [var Nat];
+  stable nextLeaveId : [var Nat];
+  stable students :
+    {
+      var root : Node__46230540<Principal, StudentProfile__1036715884>;
+      var size : Nat__490723111
+    };
+  stable teachers :
+    {
+      var root : Node__46230540<Principal, TeacherProfile__78107126>;
+      var size : Nat__490723111
+    }
+};

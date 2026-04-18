@@ -1,0 +1,23 @@
+{
+  "overview": "AttendSmart is a full-stack attendance management system for educational institutions. It supports multi-role access for admins, teachers, and students — enabling attendance tracking, leave management, reporting, and analytics.",
+  "features": [
+    "Multi-role access (Admin, Teacher, Student)",
+    "Student and teacher management with CRUD operations",
+    "Class and subject management with teacher assignments",
+    "Attendance marking per student per class per date (Present/Absent/Late/Excused)",
+    "Leave requests with approval workflow",
+    "Attendance percentage calculation per student",
+    "Dashboard with stats: total students, today's absences, attendance rates",
+    "Attendance reports filterable by student, class, and date range"
+  ],
+  "category": "productivity",
+  "tags": [
+    "attendance",
+    "education",
+    "school-management",
+    "student-tracking",
+    "teachers",
+    "reporting"
+  ],
+  "last_updated": "2026-04-18T15:11:35.722Z"
+}

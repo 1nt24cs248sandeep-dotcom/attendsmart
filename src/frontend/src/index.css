@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "General Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.5rem;
+
+    /* Light mode (fallback) */
+    --background: 0.97 0.008 240;
+    --foreground: 0.13 0.02 240;
+    --card: 1.0 0.005 240;
+    --card-foreground: 0.13 0.02 240;
+    --popover: 1.0 0.005 240;
+    --popover-foreground: 0.13 0.02 240;
+    --primary: 0.62 0.18 240;
+    --primary-foreground: 0.98 0.005 240;
+    --secondary: 0.93 0.012 240;
+    --secondary-foreground: 0.22 0.02 240;
+    --muted: 0.93 0.012 240;
+    --muted-foreground: 0.48 0.015 240;
+    --accent: 0.62 0.18 240;
+    --accent-foreground: 0.98 0.005 240;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+    --success: 0.62 0.18 155;
+    --warning: 0.72 0.18 65;
+    --border: 0.88 0.012 240;
+    --input: 0.88 0.012 240;
+    --ring: 0.62 0.18 240;
+    --chart-1: 0.62 0.18 240;
+    --chart-2: 0.62 0.18 155;
+    --chart-3: 0.72 0.18 65;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.62 0.18 300;
+    --sidebar: 0.96 0.01 240;
+    --sidebar-foreground: 0.13 0.02 240;
+    --sidebar-primary: 0.62 0.18 240;
+    --sidebar-primary-foreground: 0.98 0.005 240;
+    --sidebar-accent: 0.93 0.012 240;
+    --sidebar-accent-foreground: 0.22 0.02 240;
+    --sidebar-border: 0.88 0.012 240;
+    --sidebar-ring: 0.62 0.18 240;
+  }
+
+  .dark {
+    --background: 0.12 0.018 250;
+    --foreground: 0.93 0.01 240;
+    --card: 0.16 0.02 250;
+    --card-foreground: 0.93 0.01 240;
+    --popover: 0.19 0.022 250;
+    --popover-foreground: 0.93 0.01 240;
+    --primary: 0.68 0.2 240;
+    --primary-foreground: 0.12 0.018 250;
+    --secondary: 0.21 0.025 250;
+    --secondary-foreground: 0.82 0.01 240;
+    --muted: 0.2 0.022 250;
+    --muted-foreground: 0.52 0.015 240;
+    --accent: 0.68 0.2 240;
+    --accent-foreground: 0.12 0.018 250;
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.93 0.01 25;
+    --success: 0.65 0.2 155;
+    --warning: 0.74 0.2 65;
+    --border: 0.25 0.025 250;
+    --input: 0.25 0.025 250;
+    --ring: 0.68 0.2 240;
+    --chart-1: 0.68 0.2 240;
+    --chart-2: 0.65 0.2 155;
+    --chart-3: 0.74 0.2 65;
+    --chart-4: 0.58 0.22 25;
+    --chart-5: 0.68 0.2 300;
+    --sidebar: 0.155 0.02 250;
+    --sidebar-foreground: 0.93 0.01 240;
+    --sidebar-primary: 0.68 0.2 240;
+    --sidebar-primary-foreground: 0.12 0.018 250;
+    --sidebar-accent: 0.21 0.025 250;
+    --sidebar-accent-foreground: 0.82 0.01 240;
+    --sidebar-border: 0.25 0.025 250;
+    --sidebar-ring: 0.68 0.2 240;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 3px 0 oklch(0 0 0 / 0.4), 0 1px 2px -1px
+      oklch(0 0 0 / 0.3);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 4px 16px 0 oklch(0 0 0 / 0.5), 0 2px 8px -2px
+      oklch(0 0 0 / 0.4);
+  }
+
+  .bg-status-present {
+    background-color: oklch(var(--success) / 0.15);
+    color: oklch(var(--success));
+  }
+
+  .bg-status-absent {
+    background-color: oklch(var(--destructive) / 0.15);
+    color: oklch(var(--destructive));
+  }
+
+  .bg-status-late {
+    background-color: oklch(var(--warning) / 0.15);
+    color: oklch(var(--warning));
+  }
+
+  .bg-status-excused {
+    background-color: oklch(var(--primary) / 0.15);
+    color: oklch(var(--primary));
+  }
+
+  .text-success {
+    color: oklch(var(--success));
+  }
+
+  .text-warning {
+    color: oklch(var(--warning));
+  }
+
+  .border-success {
+    border-color: oklch(var(--success));
+  }
+
+  .border-warning {
+    border-color: oklch(var(--warning));
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px oklch(var(--primary) / 0.25);
+  }
+}

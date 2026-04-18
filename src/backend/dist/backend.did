@@ -1,0 +1,150 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TeacherProfile = 
+ record {
+   department: text;
+   email: text;
+   id: UserId;
+   name: text;
+   subjects: vec text;
+ };
+type StudentProfile = 
+ record {
+   department: text;
+   email: text;
+   id: UserId;
+   name: text;
+   year: nat;
+ };
+type Schedule = 
+ record {
+   dayOfWeek: text;
+   endTime: text;
+   startTime: text;
+ };
+type LeaveStatus = 
+ variant {
+   Approved;
+   Pending;
+   Rejected;
+ };
+type LeaveRequestId = nat;
+type LeaveRequest = 
+ record {
+   endDate: DateInt;
+   id: LeaveRequestId;
+   reason: text;
+   reviewedBy: opt UserId;
+   startDate: DateInt;
+   status: LeaveStatus;
+   studentId: UserId;
+   submittedAt: Timestamp;
+ };
+type DateInt = int;
+type DashboardStats = 
+ record {
+   absentToday: nat;
+   avgAttendanceRate: float64;
+   presentToday: nat;
+   totalClasses: nat;
+   totalStudents: nat;
+   totalTeachers: nat;
+ };
+type ClassId = nat;
+type Class = 
+ record {
+   enrolledStudents: vec UserId;
+   id: ClassId;
+   name: text;
+   schedule: vec Schedule;
+   teacherId: UserId;
+ };
+type AttendanceStatus = 
+ variant {
+   Absent;
+   Excused;
+   Late;
+   Present;
+ };
+type AttendanceRecordId = nat;
+type AttendanceRecord = 
+ record {
+   classId: ClassId;
+   date: DateInt;
+   id: AttendanceRecordId;
+   markedBy: UserId;
+   status: AttendanceStatus;
+   studentId: UserId;
+   timestamp: Timestamp;
+ };
+type AttendancePercentage = 
+ record {
+   attended: nat;
+   classId: ClassId;
+   percentage: float64;
+   studentId: UserId;
+   totalClasses: nat;
+ };
+type AttendanceFilter = 
+ record {
+   classId: opt ClassId;
+   fromDate: opt DateInt;
+   studentId: opt UserId;
+   toDate: opt DateInt;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createClass: (name: text, teacherId: UserId, schedule: vec Schedule) ->
+   (Class);
+  deleteClass: (classId: ClassId) -> ();
+  deleteStudent: (studentId: UserId) -> ();
+  deleteTeacher: (teacherId: UserId) -> ();
+  enrollStudent: (classId: ClassId, studentId: UserId) -> ();
+  getAttendancePercentage: (studentId: UserId, classId: ClassId) ->
+   (AttendancePercentage) query;
+  getAttendanceRecord: (recordId: AttendanceRecordId) ->
+   (opt AttendanceRecord) query;
+  getAttendanceReport: (filter: AttendanceFilter) ->
+   (vec AttendanceRecord) query;
+  getCallerStudentProfile: () -> (opt StudentProfile) query;
+  getCallerTeacherProfile: () -> (opt TeacherProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getClass: (classId: ClassId) -> (opt Class) query;
+  getClassAttendanceSummary: (classId: ClassId, fromDate: DateInt, toDate:
+   DateInt) -> (vec AttendancePercentage) query;
+  getClassesForStudent: (studentId: UserId) -> (vec Class) query;
+  getClassesForTeacher: (teacherId: UserId) -> (vec Class) query;
+  getDashboardStats: (today: DateInt) -> (DashboardStats) query;
+  getLeaveRequest: (leaveId: LeaveRequestId) -> (opt LeaveRequest) query;
+  getMyLeaveRequests: () -> (vec LeaveRequest) query;
+  getStudent: (studentId: UserId) -> (opt StudentProfile) query;
+  getStudentLeaveRequests: (studentId: UserId) -> (vec LeaveRequest) query;
+  getTeacher: (teacherId: UserId) -> (opt TeacherProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  listAllLeaveRequests: () -> (vec LeaveRequest) query;
+  listClasses: () -> (vec Class) query;
+  listPendingLeaveRequests: () -> (vec LeaveRequest) query;
+  listStudents: () -> (vec StudentProfile) query;
+  listTeachers: () -> (vec TeacherProfile) query;
+  markAttendance: (studentId: UserId, classId: ClassId, date: DateInt,
+   status: AttendanceStatus) -> (AttendanceRecord);
+  queryAttendance: (filter: AttendanceFilter) -> (vec AttendanceRecord) query;
+  registerStudent: (profile: StudentProfile) -> ();
+  registerTeacher: (profile: TeacherProfile) -> ();
+  reviewLeaveRequest: (leaveId: LeaveRequestId, status: LeaveStatus) -> ();
+  submitLeaveRequest: (startDate: DateInt, endDate: DateInt, reason: 
+   text) -> (LeaveRequest);
+  unenrollStudent: (classId: ClassId, studentId: UserId) -> ();
+  updateAttendance: (recordId: AttendanceRecordId, status:
+   AttendanceStatus) -> ();
+  updateClass: (updated: Class) -> ();
+  updateStudent: (profile: StudentProfile) -> ();
+  updateTeacher: (profile: TeacherProfile) -> ();
+}
